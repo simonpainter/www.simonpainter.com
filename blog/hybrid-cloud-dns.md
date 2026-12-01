@@ -14,11 +14,30 @@ Last week I took some time out to attend the Infoblox Customer Advisory Board in
 
 ![Infoblox CAB](img/infoblox-cab.png)
 
-A little while ago I was looking for a good reference architecture for hybrid cloud DNS. It seems that there is a good one from [Microsoft Azure](https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-dns-infra), a good one from [AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/set-up-dns-resolution-for-hybrid-networks-in-a-multi-account-aws-environment.html), and also a pretty good one for [Google Cloud](https://docs.cloud.google.com/dns/docs/best-practices). What I couldn't find though was a comprehensive reference architecture that covers hybrid cloud DNS across multiple cloud providers. This is an area where [Infoblox can add significant value](https://insights.infoblox.com/resources-reference-architectures/infoblox-reference-architecture-infoblox-in-the-enterprise-architecture), given their expertise in DNS and hybrid cloud environments.
+A little while ago I was looking for a good reference architecture for hybrid cloud DNS. It seems that there is a good one from [Microsoft Azure](https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-dns-infra), a good one from [AWS](https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/set-up-dns-resolution-for-hybrid-networks-in-a-multi-account-aws-environment.html), and also a pretty good one for [Google Cloud](https://docs.cloud.google.com/dns/docs/best-practices). What I couldn't find though was a comprehensive reference architecture that covers hybrid cloud DNS across multiple cloud providers. This is an area where [Infoblox can add significant value](https://insights.infoblox.com/resources-reference-architectures/infoblox-reference-architecture-infoblox-in-the-enterprise-architecture) as a unifying solution for DNS management across on-premises and multiple cloud environments.
 
 ## Four documents with four different agendas
 
-Each of the four is a different kind of document, and it shows. The Azure architecture is a connectivity subscription design: DNS Private Resolver sits in a shared services VNet, forwarding rulesets point at on-premises, and Azure Firewall sits in the resolution path as a DNS proxy. The AWS pattern is a multi-account plumbing exercise, with Route 53 Resolver inbound and outbound endpoints in a Shared Services VPC and the rules and private hosted zones shared out through AWS RAM or bundled into Route 53 Profiles. The Google Cloud guidance is the most direct about the overall model: use two authoritative DNS systems, conditional forwarding both ways, and a single designated VPC for outbound forwarding. The Infoblox document is a positioning piece more than a design. It argues for DDI - DNS, DHCP and IP address management - as a governed control plane over whatever data planes you keep, whether that's Active Directory DNS, the cloud native services or their own NIOS-X appliances.
+Each of the four reference architecture documents is a different kind of document, and it shows. The Azure architecture is a connectivity subscription design: DNS Private Resolver sits in a shared services VNet, forwarding rulesets point at on-premises, and Azure Firewall sits in the resolution path as a DNS proxy. The resolution path runs from the workload through the firewall to the Private Resolver, which answers from Azure DNS, forwards on-premises zones back over the private connection, and recurses to the internet for everything else.
+
+```mermaid
+flowchart LR
+
+accTitle: Azure hybrid DNS resolution path
+accDescr: A host sends DNS queries to Azure Firewall, which proxies them to the Azure DNS inbound resolver. Azure DNS answers its own zones, forwards on-premises zones through the outbound resolver to on-premises DNS, and sends everything else to a recursive internet resolver.
+host[Host] --> azurefirewall[Azure Firewall]
+azurefirewall --> azureDNSIR[Azure DNS Inbound Resolver]
+azureDNSIR --> azureDNS[Azure DNS]
+azureDNS -->|Forwarding Rules| azureDNSOR(Azure DNS Outbound Resolver)
+azureDNSOR  --> onPremDNS[On-Prem DNS]
+azureDNS --> recursive[Recursive Internet Resolver]
+```
+
+The AWS pattern is a multi-account plumbing exercise, with Route 53 Resolver inbound and outbound endpoints in a Shared Services VPC and the rules and private hosted zones shared out through AWS RAM or bundled into Route 53 Profiles.
+
+The Google Cloud guidance is the most direct about the overall model: use two authoritative DNS systems, conditional forwarding both ways, and a single designated VPC for outbound forwarding. The Infoblox document is a positioning piece more than a design. It argues for DDI - DNS, DHCP and IP address management - as a governed control plane over whatever data planes you keep, whether that's Active Directory DNS, the cloud native services or their own NIOS appliances.
+
+## Hub and spoke or full mesh
 
 The challenge with hybrid cloud DNS is that each cloud provider has its own service and they're pretty sure theirs is the best. Neither Azure, AWS, nor GCP are going to provide a solution that seamlessly integrates with the others, outside of the accepted standards of DNS resolution. For many organisations already operating on-premises DNS (BIND, or more likely Active Directory integrated DNS) there is a strong incentive to keep the environments consistent within those environments and then use the DNS standards based forwarding to connect between them. This already creates a design choice between having a hub and spoke forwarding topology or a full mesh of forwarding.
 
@@ -66,7 +85,7 @@ graph TD
 
 ## The topology argument is settled anyway
 
-Full mesh is an administrative overhead and can be difficult to maintain, but it turns out the choice isn't really yours to make. All three hyperscaler architectures converge on the same shape: one shared network holds the resolution endpoints and everything else points at it. Azure puts DNS Private Resolver in a shared services VNet, AWS puts both Resolver endpoints in a Shared Services VPC, and Google goes further and requires a single designated VPC for outbound forwarding, because responses from on-premises can only route back to the VPC the query came from. Every other VPC reaches on-premises through DNS peering with the designated one. The forwarding topology is hub and spoke whether you like it or not; on Google Cloud the full mesh is more than a headache, it's effectively unsupported.
+Full mesh is an administrative overhead and can be difficult to maintain, but it turns out the choice isn't really yours to make. All three hyperscaler architectures converge on the same shape: one shared network holds the resolution endpoints and everything else points at it. Azure puts DNS Private Resolver in a shared services VNet, AWS puts both Resolver endpoints in a Shared Services VPC, and Google goes further and requires a single designated VPC for outbound forwarding, because responses from on-premises can only route back to the VPC the query came from. Every other VPC reaches on-premises through DNS peering with the designated one.
 
 ## Where they all agree
 
@@ -82,7 +101,7 @@ None of the forwarding diagrams answer the questions that actually hurt in hybri
 
 ### Azure puts the firewall in the DNS path
 
-The Azure architecture is built around this. Workload VNets use Azure Firewall's private IP as their custom DNS server, and the firewall acts as a DNS proxy that forwards to the Private Resolver inbound endpoint. The payoff is that FQDN network rules work reliably: the firewall resolves names using the same resolver and cache as the clients, so when it translates an FQDN rule into IP addresses for enforcement, client and firewall agree on the answer. DNS queries and the resulting traffic egress through the same box, you get DNS logging at the firewall for free, and you don't need TLS inspection for FQDN based control.
+The Azure architecture is built around this. Workload VNets use Azure Firewall's private IP as their custom DNS server, and the firewall acts as a DNS proxy that forwards to the Private Resolver inbound endpoint. The payoff is that FQDN network rules work reliably: the firewall resolves names using the same resolver and cache as the clients, so when it translates an FQDN rule into IP addresses for enforcement, client and firewall agree on the answer. DNS queries and the resulting traffic egress through the same box, you get DNS logging at the firewall for free, and you don't need TLS inspection or to trust SNI inspection for FQDN based control.
 
 ### AWS filters at the resolver, not the firewall
 
@@ -96,10 +115,59 @@ The metadata server resolver at `169.254.169.254` is baked into the VPC, and out
 
 The Infoblox architecture sidesteps the question rather than answering it. If protective DNS blocks malicious destinations at the first hop then the firewall never sees the session, and they claim up to a 60x reduction in malicious traffic reaching next generation firewalls. The quiet implication is that firewall based FQDN filtering is a diminishing asset anyway - encrypted ClientHello will eventually do to SNI inspection what DNS over HTTPS threatens to do to passive DNS visibility - so the resolver, which you control, is the more durable control point. Where Infoblox can't own the resolver it follows the native path instead, with DNS Armor in Google Cloud and managed rule groups for AWS Network Firewall. What the firewall loses in visibility it gets back as enrichment: query logs, DHCP lease and ownership context fed to the SIEM so firewall events are attributable to a device and an owner.
 
-The uncomfortable summary is that only Azure delivers DNS egress through the same firewall as the traffic. AWS and Google Cloud architecturally prevent it and compensate with resolver level filtering, and Infoblox argues the premise was wrong all along - the resolver was always the better control point.
+The uncomfortable summary is that only Azure delivers DNS egress through the same firewall as the traffic. AWS and Google Cloud architecturally prevent it and compensate with resolver level filtering, and Infoblox argues the premise was wrong all along - the resolver was always the better control point - which is something I would expect them to say as they make DNS servers and not firewalls.
+
+The cloud providers all assume in their reference designs that you're using their own firewall constructs. This is fine in a single cloud purist environment, but in practice most organisations operate with an NVA from a specialist firewall vendor like Palo Alto Networks, Fortinet, or Check Point, as this is likely managed by the same firewall team who handle the on-premises estate and have expertise and tooling for that vendor already. The corporate dream of a 'single pane of glass' for firewall management is why I have seen plenty of Palos and Fortis in cloud hubs that could have had a native cloud firewall instead.
+
+> FQDN filtering keeps coming up here - it was one of my [first blog posts](fqdn-filtering.md) when I moved to this site.
 
 ## One platform across all of it
 
 So let's park the idea of having a meshed or spoke topology of different DNS providers for now and focus on using a single platform, Infoblox. This brings a number of benefits but also brings some constraints which we can look at in detail.
 
-Infoblox comes in two flavours, their cloud managed and their on prem managed deployments. The key difference here is how the database of records is replicated and maintained across different hardware devices. This is the special sauce for DNS products because the consistency and reliability of authoritative DNS zones is pretty much the foundation of a stable DNS infrastructure. The standards based DNS method for keeping records in sync is called DNS zone transfer (AXFR/IXFR) and is a single primary, multiple secondary, model. Infoblox, however, uses a distributed database approach which allows for multiple active nodes that can all accept updates, providing higher availability and faster propagation of changes across the network.
+Infoblox comes in two flavours: NIOS, the on-premises managed grid, and Universal DDI, the cloud managed platform. The difference that matters is where the database of records lives and how it reaches the servers answering queries. This is the special sauce for DNS products, because the consistency and reliability of authoritative zones is pretty much the foundation of a stable DNS infrastructure, and the standards based way of keeping records in sync - zone transfer (AXFR/IXFR) - is a single primary, multiple secondary model that everything else has to improve on.
+
+> I've spent many meetings being told by Windows teams that DNS is integrated into AD, so they can't use a different DNS product for their AD integrated zones. What 'AD integrated' means is that DNS records are stored as directory objects and replicated by the same multimaster mechanism as everything else in AD. It's a storage and replication choice, not a dependency: domain controllers don't need to run DNS, they need a DNS service that hosts their zones and accepts secure dynamic updates, which Infoblox does with GSS-TSIG. DNS on every domain controller is a habit formed by the installation defaults, not by understanding how DNS fits into AD.
+
+NIOS improves on zone transfer with the grid: a distributed database replicated across the members, so multiple active nodes can accept updates, changes propagate quickly and the service survives losing a node. Universal DDI takes a different approach. The database of record lives in the Infoblox SaaS Portal, NIOS-X nodes sync zones and policy down from it, and they carry on serving from local state if they lose contact with the cloud. That's the control plane and data plane split from their reference architecture made literal - govern in the cloud, deliver at the edge - and it's the distinction to understand before deciding which flavour sits behind the resolver design that follows.
+
+## A universal resolver in front of everything
+
+If the lesson from the four documents is that each provider wants to own resolution, the single platform answer is to take the first hop away from all of them. Every client - a VM in a spoke VNet, an EC2 instance, a user in a branch - points at the Infoblox grid as its resolver. The grid is authoritative for the corporate zones, and everything it doesn't own is handled by conditional forwarders: Azure zones to the Private Resolver inbound endpoint, AWS zones to the Route 53 inbound endpoints, Google zones to the Cloud DNS inbound forwarding addresses. The cloud native DNS services don't go away. They keep serving their own zones, which is what they're good at; they stop being the first hop.
+
+The neat trick for the first hop is anycast. Advertise the same resolver IP from every node over BGP and clients reach the closest healthy one without any per-site DHCP gymnastics. I've [lab tested this in Azure with Route Server and NIOS](azure-route-server-nios.md), and the same principle applies on-premises with OSPF or BGP into the campus network. One resolver IP everywhere also makes firewall rules and DHCP scopes boring, which is exactly what you want them to be.
+
+## Whether the firewall needs the DNS path depends on the firewall
+
+I [dug into FQDN filtering implementations](fqdn-deep-dive.md) a while ago, and the answer to "does my firewall need to see DNS?" is vendor specific. Azure Firewall proxies DNS itself. Enforza filters on SNI alone and never looks at DNS. FortiGate sits in the middle: it supports SNI inspection, but its wildcard FQDN filtering at layer 3 works by sniffing DNS packets as they cross the data plane. If the DNS query to the internet doesn't traverse the same FortiGate as the traffic, wildcard rules have nothing to learn from. SNI has its own limits too - it only covers TLS, it's spoofable unless you do full inspection, and encrypted ClientHello is coming for it. So for vendors like Fortinet the requirement stands: DNS egress to the internet has to follow the same path as the traffic it resolves.
+
+That's an awkward requirement for a central resolver, because the internet isn't in one place. A client in AWS should egress through the AWS firewall, a client in a branch through the regional breakout. If the grid forwarded every unresolved query to one central point, the firewall that carries the traffic wouldn't see the query that preceded it - and every client would get CDN answers for the wrong geography on top.
+
+## DNS views do the heavy lifting
+
+DNS views - answering the same question differently depending on who's asking - are what make a central platform workable. Infoblox matches clients to a view by source address, so the grid holds one policy set but gives location-appropriate answers.
+
+The first problem views solve is the egress path. Put each cloud and branch range into its own view and point that view's default forwarder at the closest internet firewall: Azure clients' unresolved queries forward to the firewall in the Azure hub, AWS clients to the AWS one, branch clients to the regional breakout. The firewall sees the query and then the flow it resolved, wildcard FQDN filtering works, and the CDN answers are right for where the client actually egresses.
+
+The second problem is Azure private endpoints. When a PaaS service gets a private endpoint, resolution of its public name detours through a privatelink zone linked to a VNet, so the same service name resolves to different addresses depending on which VNet you're standing in. It's entirely normal to have several private endpoints for the same service - production and development, or one hub per region - each meant to be used from its own corner of the network. A flat central resolver gives everyone the same answer and quietly sends traffic through the wrong endpoint. Views fix this the same way: match the client's source range and forward the privatelink zones to the Private Resolver inbound endpoint in the right environment.
+
+## The practical architecture
+
+The Azure reference design orders the path as client, firewall, Azure DNS, internet. I think the practical version in an Infoblox world reorders it: client, Infoblox, then one of three paths. Corporate zones answer locally from the grid. Cloud zones forward to each cloud's inbound resolver endpoint. Everything else - the internet - forwards to the closest egress firewall for the client's view, which recurses out and sees exactly the DNS it needs for FQDN filtering. It also puts protective DNS at the first hop for every client in every environment, which answers the consistency question from earlier.
+
+```mermaid
+graph TD
+  accTitle: Practical hybrid cloud DNS architecture with Infoblox as the universal resolver
+  accDescr: Clients send all DNS queries to an anycast Infoblox grid. The grid answers corporate zones locally, forwards Azure, AWS and Google Cloud zones to each cloud's inbound resolver endpoint, and forwards all remaining internet queries to the closest internet egress firewall for the client's view, which resolves them out to the internet.
+  client[Client] -->|Anycast resolver IP| grid[Infoblox grid]
+  grid -->|Corporate zones| auth[Answered locally]
+  grid -->|Azure zones and privatelink| azin[Azure Private Resolver inbound endpoint]
+  grid -->|AWS zones| awsin[Route 53 inbound endpoint]
+  grid -->|GCP zones| gcpin[Cloud DNS inbound forwarding]
+  grid -->|Everything else, per view| fw[Closest internet egress firewall]
+  fw --> internet[Internet]
+```
+
+The diagram shows the flavour: one anycast resolver IP in front of everything, authoritative zones served from the grid, conditional forwarders into each cloud, and per-view default forwarding so internet-bound DNS lands on the same firewall as the internet-bound traffic.
+
+None of the four reference architectures describe this, and I have not found something similar when searching elsewhere. The pieces all exist - anycast, views, conditional forwarders, inbound endpoints in every cloud - but the document that joins them together doesn't. Consider this a first draft of it.
