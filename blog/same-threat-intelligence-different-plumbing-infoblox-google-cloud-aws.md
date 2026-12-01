@@ -119,7 +119,7 @@ Azure is the gap. A native integration is reportedly in progress, but I haven't 
 
 ## We still need a multi-cloud reference design
 
-Each provider documents its own native service. None shows how to combine these services across clouds, which is the design many of us have to build. I've been on a bit of a crusade for a solid hybrid multi-cloud reference architecture that I don't have to write myself, as I wrote in [my post on hybrid cloud reference architectures](hybrid-cloud-dns.md). I'm still waiting for someone to publish one.
+Each provider documents its own native service. None shows how to combine these services across clouds, which is the design many of us have to build. A solid hybrid multi-cloud reference architecture is still missing.
 
 Internal DNS delegation between clouds is manageable. Internet egress is harder. Firewalls with FQDN and wildcard rules need to see DNS too, so the resolver and firewall have to agree on the path. Get that wrong and you lose the protective DNS layer or blind the firewall.
 

@@ -59,7 +59,6 @@ Boring week, good primitives. I'll take it.
 - ipSpace — [Futility of Opening Ansible Issues](https://blog.ipspace.net/2026/07/futility-opening-ansible-issues/)
 - ipSpace — [Ansible config content follow-up](https://blog.ipspace.net/2026/07/ansible-config-content/)
 - Si — [Integrating Azure Route Server with Infoblox NIOS](https://simonpainter.com/blog/azure-route-server-nios)
-- Si — [Hybrid Cloud Reference Architectures](https://simonpainter.com/blog/hybrid-cloud-dns)
 - Si — [BGP Route Server MCP](https://simonpainter.com/blog/bgp-lg-mcp)
 - Si — [MCP Inspector](https://simonpainter.com/blog/mcp-inspector)
 - Si — [Where to put your WAF](https://simonpainter.com/blog/where-to-waf)
