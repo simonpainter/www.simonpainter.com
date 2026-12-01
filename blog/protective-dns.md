@@ -12,7 +12,7 @@ date: 2026-08-11
 
 DNS sits at the heart of every internet transaction, translating human-readable domain names into the IP addresses that actually route traffic. It's so fundamental that most organisations barely think about it until something goes wrong. But DNS is also foundational in a different way for attackers: it's the layer where malware reaches out for instructions, where phishing links resolve, and where compromised systems phone home to their command and control infrastructure.
 
-Protective DNS (PDNS) changes the game by turning DNS from a passive directory lookup service into an active security control. It's not a new concept (governments and security agencies have backed it for years), but it's increasingly becoming standard practice across both public and private sector networks. If you've been reading my recent articles on DNS architecture, from [hybrid cloud DNS](/hybrid-cloud-dns) to [encrypted DNS](/encrypted-dns), you've seen how DNS has evolved. PDNS is the natural next step in that evolution.
+Protective DNS (PDNS) changes the game by turning DNS from a passive directory lookup service into an active security control. It's not a new concept (governments and security agencies have backed it for years), but it's increasingly becoming standard practice across both public and private sector networks. If you've been reading my recent articles on DNS, including [encrypted DNS](/encrypted-dns), you've seen how it has evolved. PDNS is the natural next step in that evolution.
 
 <!-- truncate -->
 

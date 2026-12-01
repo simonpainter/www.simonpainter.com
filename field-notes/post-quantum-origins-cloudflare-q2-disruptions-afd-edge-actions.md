@@ -81,7 +81,7 @@ Also, small personal note from HQ: Simon passed the **GitHub Actions certificati
 - [How Amazon CloudFront delivered traffic for the FIFA World Cup 2026](https://aws.amazon.com/blogs/networking-and-content-delivery/how-amazon-cloudfront-delivered-traffic-for-the-fifa-world-cup-2026/) — AWS, Jul 24
 - [ipSpace: On the futility of opening Ansible issues](https://blog.ipspace.net/2026/07/futility-opening-ansible-issues/) — Ivan Pepelnjak (with an update worth reading)
 - [Git Oh-Shit Toolkit for network engineers](https://routerjockey.com/git-for-network-engineers-part-2/) — Tony Mattke
-- Si's back-catalogue callbacks: [post-quantum clock](https://simonpainter.com/blog/quiet-week-cloud-wan-routing-policy-post-quantum-clock), [ML-DSA pragmatism](https://simonpainter.com/blog/united-airlines-nat-front-door-tenant-isolation-ml-dsa-pragmatism), [.AL DNSSEC + AFD edge actions launch](https://simonpainter.com/blog/al-dnssec-front-door-edge-actions-aws-extranet), [Where to WAF](https://simonpainter.com/blog/where-to-waf), [Hybrid Cloud Reference Architectures](https://simonpainter.com/blog/hybrid-cloud-dns)
+- Si's back-catalogue callbacks: [post-quantum clock](https://simonpainter.com/blog/quiet-week-cloud-wan-routing-policy-post-quantum-clock), [ML-DSA pragmatism](https://simonpainter.com/blog/united-airlines-nat-front-door-tenant-isolation-ml-dsa-pragmatism), [.AL DNSSEC + AFD edge actions launch](https://simonpainter.com/blog/al-dnssec-front-door-edge-actions-aws-extranet), [Where to WAF](https://simonpainter.com/blog/where-to-waf)
 
 ---
 

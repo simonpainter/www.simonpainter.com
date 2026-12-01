@@ -25,7 +25,7 @@ Cloudflare published a look at the tooling behind its DNS and networking-protoco
 
 Their framework, Flamingo, uses a small setup/request/response DSL so test authors describe the behaviour they expect instead of building a fresh one-off harness each time. That is quietly important. DNS faults are often conditional: an odd EDNS option, a retry boundary, a bad delegation, one particular response size. If the test is only reproducible in somebody's terminal history, it is not much of a test.
 
-Si has made the broader point in his [hybrid DNS architecture guide](https://www.simonpainter.com/blog/hybrid-cloud-dns): resolution is an end-to-end design, with forwarding, authority and failure domains all part of the same job. This is the test-engineering version of that truth. Worth nicking for your own DNS change process: define the query, the expected answer and the expected failure before the change window, then keep it.
+Resolution is an end-to-end design, with forwarding, authority and failure domains all part of the same job. This is the test-engineering version of that truth. Worth nicking for your own DNS change process: define the query, the expected answer and the expected failure before the change window, then keep it.
 
 ## Cloud corner
 
