@@ -153,7 +153,7 @@ The second problem is Azure private endpoints. When a PaaS service gets a privat
 
 ## The practical architecture
 
-The Azure reference design orders the path as client, firewall, Azure DNS, internet. I think the practical version in an Infoblox world reorders it: client, Infoblox, then one of three paths. Corporate zones answer locally from the grid. Cloud zones forward to each cloud's inbound resolver endpoint. Everything else - the internet - forwards to the closest egress firewall for the client's view, which recurses out and sees exactly the DNS it needs for FQDN filtering. It also puts protective DNS at the first hop for every client in every environment, which answers the consistency question from earlier.
+The Azure reference design orders the path as client, firewall, Azure DNS, internet. I think the practical version in an Infoblox world reorders it: client, Infoblox, then one of three paths. Corporate zones answer locally from the grid. Cloud zones forward to each cloud's inbound resolver endpoint. Everything else - the internet - forwards to the closest egress firewall for the client's view, subject to the DNS visibility and caching constraints above. This can also put protective DNS at the first hop, but only with the required security licences and enforcement policies enabled, such as NIOS DNS Firewall with Response Policy Zones (RPZ) or an appropriate Threat Defense deployment. That protection covers clients using the protected resolver path; pointing clients at an ordinary DNS grid isn't enough.
 
 ```mermaid
 graph TD
