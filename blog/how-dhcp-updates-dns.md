@@ -167,11 +167,12 @@ There is a nasty wrinkle here that Microsoft documents in a troubleshooting note
 
 ### ISC DHCP and BIND
 
-This is the old-school open-source setup. The DHCP server has zone declarations pointing at the primary DNS server, the DNS server allows updates for those zones, and both sides share a TSIG key. The `ddns-update-style interim;` mode is the important one because it uses the DHCID-based conflict model instead of older ad-hoc behaviour.  
-[Semicomplete](https://www.semicomplete.com/articles/dynamic-dns-with-dhcp/)
+This is the old-school open-source setup. The DHCP server has zone declarations pointing at the primary DNS server, the DNS server allows updates for those zones, and both sides share a TSIG key. The `ddns-update-style interim;` mode predates the DHCID standards and uses a TXT record to mark name ownership. The `ddns-update-style standard;` mode, added in ISC DHCP 4.3.0, uses DHCID records for the RFC 4703 conflict-resolution model. The two styles aren't interoperable, so [switching between them needs care](https://kb.isc.org/docs/aa-01091).
 
 This setup is simple when it works and maddening when it doesn't. The classic failure is not the key. It is the zone file directory permissions. BIND writes a journal file beside the zone file for dynamic changes. If `named` can't write there, updates fail and the symptom often looks like a DNS problem when it is really a filesystem problem.  
 [Semicomplete](https://www.semicomplete.com/articles/dynamic-dns-with-dhcp/)
+
+ISC DHCP is end of life. For new deployments or a migration, ISC recommends [Kea](https://www.isc.org/blogs/isc-dhcp-eol/), which I'll cover next.
 
 ### Kea and D2
 
