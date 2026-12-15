@@ -11,7 +11,7 @@ date: 2026-12-15
 I'm writing *Corporate DNS, a truncated response*, a book about the DNS that lives inside an organisation. It is the DNS behind resolvers, Active Directory, cloud private zones, DDI platforms and firewalls - the part that keeps the business running but rarely gets the attention or ownership it deserves.
 <!-- truncate -->
 
-I'm sharing the idea now because I want it shaped by the people who deal with corporate DNS. If you have views on the scope, the gaps I should cover or the problems you wish a book like this had answered, please [add your feedback on LinkedIn](https://lnkd.in/p/esa7yMpn).
+I'm sharing the idea now because I want it shaped by the people who deal with corporate DNS. If you have views on the scope, the gaps I should cover or the problems you wish a book like this had answered, please [add your feedback on LinkedIn](https://lnkd.in/p/e2YwDQ8s).
 
 Over the Christmas break, I'll share excerpts here on the blog and on LinkedIn so you can see how the book is taking shape and comment on the ideas as they develop.
 
@@ -67,4 +67,4 @@ This started as a response to a simple idea: "tell me what you think a network e
 
 I can't claim to fit all of DNS into one book. That is the joke behind the title, and also the useful constraint. The plan is to give network engineers enough of the protocol, architecture and operational context to make better decisions about the DNS systems that their organisations depend on.
 
-The DNS answer is truncated. The rest is still out there when we need it. If this is a book you could use, or there is something corporate DNS needs to explain better, please [comment with your feedback on LinkedIn](https://lnkd.in/p/esa7yMpn).
+The DNS answer is truncated. The rest is still out there when we need it. If this is a book you could use, or there is something corporate DNS needs to explain better, please [comment with your feedback on LinkedIn](https://lnkd.in/p/e2YwDQ8s).
