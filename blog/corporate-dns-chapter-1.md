@@ -5,13 +5,13 @@ tags:
   - dns
   - networks
   - educational
-date: 2026-12-22
+date: 2026-12-16
 ---
 
 The first chapter of *Corporate DNS, a truncated response* starts with a file that is probably sitting on the machine you are reading this on. It is older than DNS, DNS was built to replace it, and it still gets the first say on many name lookups inside an organisation.
 <!-- truncate -->
 
-I [announced the book last week](./corporate-dns-book.md) and promised to share excerpts over Christmas. This is the first: a taste of chapter 1, which covers where DNS came from and why that history still matters to anyone running DNS inside a company. It is not the whole chapter, just the bits I enjoyed writing most.
+I [announced the book yesterday](./corporate-dns-book.md) and promised to share excerpts over Christmas. This is the first: a taste of chapter 1, which covers where DNS came from and why that history still matters to anyone running DNS inside a company. It is not the whole chapter, just the bits I enjoyed writing most.
 
 ## The file that contradicts your DNS
 
