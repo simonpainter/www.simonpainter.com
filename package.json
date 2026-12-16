@@ -6,6 +6,8 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",
+    "update-post-dates": "node scripts/update-post-dates.mjs",
+    "test:post-dates": "node --test scripts/update-post-dates.test.mjs",
     "test:a11y": "pa11y-ci --config .pa11yci.json",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
