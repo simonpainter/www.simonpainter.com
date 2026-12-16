@@ -5,13 +5,13 @@ tags:
   - dns
   - networks
   - educational
-date: 2026-12-25
+date: 2026-12-19
 ---
 
 If I could make every engineer learn one thing about DNS, it would be the distinction at the heart of chapter 4 of *Corporate DNS, a truncated response*. There are servers that **know** answers, and there are servers that **find** answers.
 <!-- truncate -->
 
-Happy Christmas! This is the fourth of my excerpts from the book. [The book introduction](./corporate-dns-book.md) sets out why I am writing it; this chapter is about the two kinds of server that hand records out, and why corporate networks so often blur them together.
+This is the fourth of my excerpts from the book. [The book introduction](./corporate-dns-book.md) sets out why I am writing it; this chapter is about the two kinds of server that hand records out, and why corporate networks so often blur them together.
 
 ## Two jobs, one box
 
