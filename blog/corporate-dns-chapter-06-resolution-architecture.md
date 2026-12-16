@@ -5,13 +5,13 @@ tags:
   - dns
   - anycast
   - educational
-date: 2026-12-27
+date: 2026-12-21
 ---
 
 I doubt anyone gets into networking because they dream of conditional forwarders. They still explain an awkward number of the DNS incidents I have dealt with, especially when a name resolves in one place but not another.
 <!-- truncate -->
 
-This is the sixth Christmas excerpt from [*Corporate DNS, a truncated response*](./corporate-dns-book.md). It covers forwarding, conditional forwarding and the resolver design that connects a client to the right namespace.
+This is the sixth excerpt from [*Corporate DNS, a truncated response*](./corporate-dns-book.md). It covers forwarding, conditional forwarding and the resolver design that connects a client to the right namespace.
 
 ## Forwarding explains the strange failures
 
