@@ -51,7 +51,7 @@ Then the chapter points DHCP at the zone, and things start to creak. Once dynami
 
 The bigger problem is that every write in the estate has to reach one primary. The chapter works through what that means: branch sites that can resolve during a WAN outage but can't register, failover that is a manual job at three in the morning, and this one, which catches out provisioning pipelines all the time:
 
-> **You can't read your own writes.** A client registers with the primary, then immediately asks its local resolver, which gets its copy of the zone from a secondary, which hasn't finished its IXFR yet. The answer is NXDOMAIN, and now negative caching holds on to that "no" for the length of the SOA minimum.
+> **You can't read your own writes.** A client registers with the primary, then immediately asks its local resolver, which gets its copy of the zone from a secondary, which hasn't finished its IXFR yet. The answer is NXDOMAIN, and now negative caching holds on to that "no" for up to the lower of the SOA record's TTL and its MINIMUM field.
 
 I want to be fair to the original designers, though:
 
