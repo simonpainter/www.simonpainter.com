@@ -5,10 +5,10 @@ tags:
   - dns
   - dhcp
   - educational
-date: 2026-12-31
+date: 2026-12-25
 ---
 
-Chapter 10 of *Corporate DNS, a truncated response* is about DDI: DNS, DHCP and IP address management, and the platforms that try to treat them as one thing. It's also the last of my Christmas excerpts, so it ends with a look at what's in the rest of the book.
+Chapter 10 of *Corporate DNS, a truncated response* is about DDI: DNS, DHCP and IP address management, and the platforms that try to treat them as one thing. It's my Christmas Day excerpt, so it ends with a look at what's in the rest of the book.
 <!-- truncate -->
 
 [Chapter 9](./corporate-dns-chapter-09-dhcp-and-dynamic-dns.md) ended with four questions that every dynamic DNS deployment has to answer. Chapter 10 picks up from there.
@@ -55,7 +55,7 @@ It closes on what I think the real promise of DDI is:
 
 ## What's in the rest of the book
 
-That's the last of the ten excerpts. If you've followed them all, thank you, and happy new year for tomorrow.
+That's the last of the ten excerpts. If you've followed them all, thank you.
 
 The book carries on past chapter 10. Part II finishes with DNS-based global server load balancing, before the book moves into the cloud: how cloud DNS is different, AWS Route 53 for private networks, Azure DNS private zones and Private Resolver, and the hybrid resolution patterns that join them back to on-premises. After that comes security and privacy, with protecting internal DNS, two chapters on DNSSEC, and two on how DNS transport grew up and what encrypted DNS means for the corporate resolver. The last part looks at DNS beyond name-to-address mapping.
 
