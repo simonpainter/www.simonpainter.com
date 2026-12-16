@@ -5,7 +5,7 @@ tags:
   - dns
   - dhcp
   - educational
-date: 2026-12-30
+date: 2026-12-24
 ---
 
 Chapter 9 of *Corporate DNS, a truncated response* starts with a question that sounds simple: where does the A record for a laptop come from? Ask a room of network engineers and you'll get three different answers.
