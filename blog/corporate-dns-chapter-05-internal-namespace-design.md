@@ -4,10 +4,10 @@ authors: simonpainter
 tags:
   - dns
   - educational
-date: 2026-12-26
+date: 2026-12-20
 ---
 
-Chapter 5 of *Corporate DNS, a truncated response* is about the one DNS decision you almost never get to undo: the name of your internal namespace. It also has my favourite bit of namespace design I've come across, from a retailer, and a small puzzle about a single letter.
+Chapter 5 of *Corporate DNS, a truncated response* is about the one DNS decision you almost never get to undo: the name of your internal namespace.
 
 <!-- truncate -->
 
