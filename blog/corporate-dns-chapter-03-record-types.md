@@ -4,13 +4,13 @@ authors: simonpainter
 tags:
   - dns
   - educational
-date: 2026-12-24
+date: 2026-12-18
 ---
 
 Chapter 3 of *Corporate DNS, a truncated response* is about what DNS records mean: the rules each one carries, why those rules exist, and where they bite you on an internal network. It also contains what I think is the best story in the book so far, and it's about email.
 <!-- truncate -->
 
-This is the third of my Christmas excerpts. Chapter 2 took the records apart byte by byte. Chapter 3 is the one you'll come back to when you're actually building a zone.
+This is the third excerpt in my run-up to Christmas. Chapter 2 took the records apart byte by byte. Chapter 3 is the one you'll come back to when you're actually building a zone.
 
 ## Seven do all the work
 
