@@ -5,7 +5,7 @@ tags:
   - dns
   - troubleshooting
   - educational
-date: 2026-12-28
+date: 2026-12-22
 ---
 
 Active Directory is where a DNS fault can stop being an application problem and become "nobody can log on". In chapter 7 of *Corporate DNS, a truncated response*, I explain the records Active Directory publishes, how a Windows client finds a domain controller and why Microsoft DNS has never been a requirement.
