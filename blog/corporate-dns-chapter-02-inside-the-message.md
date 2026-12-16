@@ -4,13 +4,13 @@ authors: simonpainter
 tags:
   - dns
   - educational
-date: 2026-12-23
+date: 2026-12-17
 ---
 
 DNS tools are good at making packets look friendly. Take that decoding away, though, and you're left with a stream of bytes. Chapter 2 of *Corporate DNS, a truncated response* shows how to read them without a decoder.
 <!-- truncate -->
 
-This is the second of my Christmas excerpts from the book. The first chapter covered where DNS came from; this one explains what it says on the wire, using the message format that RFC 1035 defined in 1987. Everything since has been built on top of it.
+This is the second excerpt from the book. The first chapter covered where DNS came from; this one explains what it says on the wire, using the message format that RFC 1035 defined in 1987. Everything since has been built on top of it.
 
 ## Why bother with the bytes?
 
