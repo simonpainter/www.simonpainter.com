@@ -49,16 +49,6 @@ In 2024 ICANN reserved `.internal` permanently for private use. That's good news
 
 My recommendation, and Microsoft's, is a subdomain of a name you've registered. That's where the `corp.example.com` you'll see all through the book comes from.
 
-## A retailer's trick
-
-The section I most enjoyed writing is about a retailer I worked with. Every store had a number, and every store had its own subdomain named after it. Store 4444 was `s4444.example.com`. Each store's clients got their own store namespace as their first DNS search suffix, and every store ran the same local services under the same short names:
-
-> The same software image and the same configuration file worked in every store without modification, and every till found its own store's server.
-
-It's one of the neatest uses of the DNS search list I've seen, because it turns what is usually an accident of history into a deliberate part of the design. The chapter covers what you need to get right if you copy it.
-
-It also answers a question you may already be asking: why `s4444` and not just `4444`? A leading digit has been legal in a host name since 1989, so why the `s`? The answer involves a forty-year-old RFC, and I'll leave that one for the book.
-
 ## What I've left out
 
 I've skipped what the namespace has to do in the first place, how to organise the tree underneath it so it survives a reorganisation, giving cloud platforms their own subtrees, when split-horizon is the right answer (specific names, never whole zones by accident), reverse zones, host naming conventions and the closing checklist.
