@@ -5,7 +5,7 @@ tags:
   - dns
   - networks
   - educational
-date: 2026-12-29
+date: 2026-12-23
 ---
 
 Chapter 8 of *Corporate DNS, a truncated response* is the second of two chapters on Active Directory. Chapter 7 dealt with the myth that AD needs Microsoft DNS. This one takes on the other habit: the assumption that the DNS service belongs on the domain controllers.
