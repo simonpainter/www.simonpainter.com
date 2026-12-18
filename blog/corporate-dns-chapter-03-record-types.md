@@ -60,6 +60,6 @@ At the other end of the scale are the mailbox experiments, MB, MG, MR and MINFO,
 
 The second half of the chapter moves on to the newer types that matter inside a corporate network: SRV, which Active Directory can't live without, DNAME and wildcards with their peculiar matching rules, CAA, and SVCB and HTTPS. The first half also has the glue records that are essential at your public edge and mostly exist by accident on the inside, and the full MX timeline from 1982 to 2025.
 
-Christmas Day brings chapter 4, on the difference between servers that know answers and servers that find them.
+Tomorrow brings chapter 4, on the difference between servers that know answers and servers that find them.
 
 If you've found an MB record in the wild, or you have a favourite CNAME horror story, [tell me on LinkedIn](https://lnkd.in/p/e2YwDQ8s).
