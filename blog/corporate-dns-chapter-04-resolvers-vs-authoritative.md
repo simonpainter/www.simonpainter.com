@@ -61,6 +61,6 @@ I want to be fair to the original designers, though:
 
 I've skipped the recursive and iterative query walkthrough, the glue you can see with `dig +norecurse`, the primary and secondary terminology table, the NOTIFY, IXFR and UPDATE additions from the mid-1990s, and the full BIND primary and secondary configuration. The chapter closes with a sketch of how the industry answered the single-writer problem: every server writable (Active Directory), one writer with a replicated database (DDI), or everything behind an API (the cloud). Each of those gets its own chapters later in the book.
 
-Chapter 5 is next, on designing an internal namespace, and I'll post it once the turkey has gone down.
+Chapter 5 is next, on designing an internal namespace.
 
 If you've got a dynamic zone war story of your own, [I'd love to hear it on LinkedIn](https://lnkd.in/p/e2YwDQ8s).
