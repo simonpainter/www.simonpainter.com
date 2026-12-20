@@ -11,7 +11,7 @@ Chapter 5 of *Corporate DNS, a truncated response* is about the one DNS decision
 
 <!-- truncate -->
 
-This is the fifth of my Christmas excerpts from the book. [Chapter 4](./corporate-dns-chapter-04-resolvers-vs-authoritative.md) covered resolvers and authoritative servers. Chapter 5 starts Part II, where the book moves from how DNS works to how you design it inside a company.
+This is the fifth of my Christmas excerpts from the book. Chapter 4 covered resolvers and authoritative servers. Chapter 5 starts Part II, where the book moves from how DNS works to how you design it inside a company.
 
 ## The decision that sticks
 
