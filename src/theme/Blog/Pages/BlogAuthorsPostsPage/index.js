@@ -4,6 +4,7 @@
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
+
 import React from 'react';
 import clsx from 'clsx';
 import {
@@ -46,7 +47,11 @@ function Content({author, items, sidebar, listMetadata}) {
     <BlogLayout sidebar={sidebar}>
       <header className="margin-bottom--xl">
         <Author as="h1" author={author} />
-        {author.description && <p>{author.description}</p>}
+        {author.description
+          ?.split(/\r?\n[ \t]*\r?\n/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean)
+          .map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         <ViewAllAuthorsLink />
       </header>
       <AuthorContext author={author} />
