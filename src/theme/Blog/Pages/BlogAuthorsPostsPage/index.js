@@ -24,6 +24,7 @@ import BlogListPaginator from '@theme/BlogListPaginator';
 import SearchMetadata from '@theme/SearchMetadata';
 import BlogPostItems from '@theme/BlogPostItems';
 import Author from '@theme/Blog/Components/Author';
+import AuthorContext from '@site/src/components/AuthorContext';
 function Metadata({author}) {
   const title = useBlogAuthorPageTitle(author);
   return (
@@ -53,6 +54,7 @@ function Content({author, items, sidebar, listMetadata}) {
           .map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         <ViewAllAuthorsLink />
       </header>
+      <AuthorContext author={author} />
       {items.length === 0 ? (
         <p>
           <BlogAuthorNoPostsLabel />
